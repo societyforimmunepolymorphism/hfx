@@ -8,7 +8,7 @@
     "version": {
       "type": "string",
       "description": "Version of the HFX schema",
-      "const": "0.1.1"
+      "const": "0.2.0"
     },
     "metadata": {
       "description": "metadata corresponding to frequency file",
@@ -47,7 +47,21 @@
           "$ref": "#/$defs/frequencyFileHeader"
         },
         "license": {
-          "$ref": "#/$defs/license"
+          "$ref": "#/$defs/license",
+          "description": "License of the haplotype frequency data (the file at frequencyLocation or the inline frequencyData)."
+        },
+        "metadataLicense": {
+          "$ref": "#/$defs/license",
+          "description": "License of this HFX metadata document itself (not the frequency data)."
+        },
+        "accessRights": {
+          "$ref": "#/$defs/accessRights"
+        },
+        "attribution": {
+          "$ref": "#/$defs/attribution"
+        },
+        "derivedFrom": {
+          "$ref": "#/$defs/derivedFrom"
         },
         "hfxID": {
           "type": "string",
@@ -377,19 +391,115 @@
     },
     "license": {
       "type": "object",
+      "description": "License metadata. At least one of identifier or name is required. Compare identifiers case-insensitively.",
       "properties": {
         "name": {
           "type": "string",
+          "minLength": 1,
           "description": "Name"
         },
         "identifier": {
           "type": "string",
-          "description": "SPDX identifier https://spdx.org/licenses/"
+          "pattern": "^(LicenseRef-[A-Za-z0-9.-]+|[A-Za-z0-9][A-Za-z0-9.+-]*)$",
+          "description": "SPDX identifier https://spdx.org/licenses/ (e.g. CC-BY-NC-ND-4.0), or LicenseRef-<id> for a custom license"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "description": "Link to the license text"
         },
         "licenseDescription": {
           "type": "string",
           "description": "Description of the license, if different from SPDX"
         }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "identifier"
+          ]
+        },
+        {
+          "required": [
+            "name"
+          ]
+        }
+      ],
+      "additionalProperties": false
+    },
+    "accessRights": {
+      "type": "object",
+      "description": "Access conditions, separate from the license conditions.",
+      "properties": {
+        "condition": {
+          "type": "string",
+          "enum": [
+            "open",
+            "registration",
+            "agreement",
+            "embargoed",
+            "controlled"
+          ]
+        },
+        "notes": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        }
+      },
+      "required": [
+        "condition"
+      ],
+      "additionalProperties": false
+    },
+    "attribution": {
+      "type": "object",
+      "properties": {
+        "copyrightHolder": {
+          "type": "string"
+        },
+        "requiredCitation": {
+          "type": "string",
+          "description": "Attribution or citation text required by the license"
+        }
+      },
+      "additionalProperties": false
+    },
+    "derivedFrom": {
+      "type": "array",
+      "description": "Source resources this dataset was derived from.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "identifier": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Identifier (DOI, URL or hfxID) of the source resource"
+          },
+          "license": {
+            "type": "string",
+            "description": "SPDX identifier of the source license"
+          },
+          "transformation": {
+            "type": "string"
+          },
+          "tool": {
+            "type": "string"
+          },
+          "toolVersion": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        "required": [
+          "identifier"
+        ],
+        "additionalProperties": false
       }
     }
   }

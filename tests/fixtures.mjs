@@ -39,7 +39,7 @@ export function inlineFrequencyData() {
 // A fully valid inline document.
 export function validInlineDoc() {
   return {
-    version: "0.1.1",
+    version: "0.2.0",
     metadata: baseMetadata(),
     frequencyData: inlineFrequencyData()
   };
@@ -49,12 +49,12 @@ export function validInlineDoc() {
 export function validFileRefDoc() {
   const m = baseMetadata();
   m.frequencyLocation = "file://cau.csv";
-  return { version: "0.1.1", metadata: m };
+  return { version: "0.2.0", metadata: m };
 }
 
 // A fully valid document that references an external https:// frequency file.
 export function validHttpsRefDoc() {
   const m = baseMetadata();
   m.frequencyLocation = "https://example.org/frequencies/cau.csv";
-  return { version: "0.1.1", metadata: m };
+  return { version: "0.2.0", metadata: m };
 }

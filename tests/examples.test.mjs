@@ -16,6 +16,13 @@ const schema = JSON.parse(
 const ajv = new Ajv2020({ allErrors: true, strict: false });
 addFormats(ajv);
 const validate = ajv.compile(schema);
+// Frozen schema for documents that declare an earlier version.
+const schema011 = JSON.parse(
+  readFileSync(fileURLToPath(new URL("../schema/0_1_1/hfx.schema.json", import.meta.url)), "utf8")
+);
+const validate011 = new Ajv2020({ allErrors: true, strict: false });
+addFormats(validate011);
+const validateV011 = validate011.compile(schema011);
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const files = globSync("examples/**/*.hfx-metadata.json", { cwd: root }).sort();
@@ -26,11 +33,13 @@ for (const rel of files) {
   const deliberatelyInvalid = basename(rel).startsWith("invalid-");
   test(`example ${rel} is ${deliberatelyInvalid ? "INVALID (expected)" : "VALID"}`, () => {
     const doc = JSON.parse(readFileSync(root + rel, "utf8"));
-    const ok = validate(doc);
+    // Documents declare their schema version; validate against that version.
+    const check = doc.version === "0.1.1" ? validateV011 : validate;
+    const ok = check(doc);
     if (deliberatelyInvalid) {
       assert.ok(!ok, `${rel} is a deliberately-invalid example but it validated`);
     } else {
-      assert.ok(ok, `${rel} should be valid, errors: ${JSON.stringify(validate.errors)}`);
+      assert.ok(ok, `${rel} should be valid, errors: ${JSON.stringify(check.errors)}`);
     }
   });
 }

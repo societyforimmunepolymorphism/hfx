@@ -1,0 +1,86 @@
+{
+  "version": "0.2.0",
+  "metadata": {
+    "outputResolution": [
+      {
+        "locus": "A",
+        "resolution": "g"
+      },
+      {
+        "locus": "B",
+        "resolution": "g"
+      },
+      {
+        "locus": "C",
+        "resolution": "g"
+      },
+      {
+        "locus": "DRB1",
+        "resolution": "g"
+      },
+      {
+        "locus": "DQB1",
+        "resolution": "g"
+      }
+    ],
+    "hfeMethod": {
+      "method": "EM",
+      "parameters": [
+        {
+          "parameter": "iterations",
+          "value": "100"
+        }
+      ]
+    },
+    "cohortDescription": {
+      "species": "Homo sapiens",
+      "population": [
+        {
+          "name": "CAU",
+          "geoLocation": {
+            "ISO3166": "US",
+            "subdivision": []
+          },
+          "populationSize": 199300000.0
+        }
+      ],
+      "cohortSize": 12774,
+      "dataSource": "Registry"
+    },
+    "nomenclatureUsed": {
+      "database": "IPD-IMGT/HLA",
+      "group": "",
+      "version": "2.16.0"
+    },
+    "producer": {
+      "name": "Martin Maiers",
+      "organisation": "NMDP",
+      "email": "mmaiers@nmdp.org",
+      "publication": {
+        "doi": "10.1016/j.humimm.2007.04.005",
+        "year": "2007"
+      }
+    },
+    "frequencyLocation": "file://HEGL_CAU.csv",
+    "frequencyFileHeader": {
+      "haplotype": "Haplo",
+      "frequency": "Freq",
+      "count": "Count"
+    },
+    "license": {
+      "identifier": "CC-BY-NC-ND-4.0",
+      "name": "Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International",
+      "url": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+    },
+    "metadataLicense": {
+      "identifier": "CC0-1.0"
+    },
+    "accessRights": {
+      "condition": "open"
+    },
+    "attribution": {
+      "copyrightHolder": "NMDP",
+      "requiredCitation": "Gragert L, et al. Hum Immunol 2007. doi:10.1016/j.humimm.2007.04.005"
+    }
+  }
+}

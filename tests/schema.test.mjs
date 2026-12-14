@@ -147,3 +147,49 @@ test("regression: 'inline' matches exactly one branch of frequencyDataLocation",
   assert.equal(branchMatches("https://x/y.csv"), 1, "https URI must match exactly one branch");
   assert.equal(branchMatches("garbage"), 0, "arbitrary string must match no branch");
 });
+
+// --- 8. Licensing fields (0.2.0) ------------------------------------------
+const nmdpLicense = () => ({ identifier: "CC-BY-NC-ND-4.0", url: "https://creativecommons.org/licenses/by-nc-nd/4.0/" });
+
+test("license, metadataLicense, accessRights, attribution, derivedFrom validate", () => {
+  const doc = validFileRefDoc();
+  doc.metadata.license = nmdpLicense();
+  doc.metadata.metadataLicense = { identifier: "CC0-1.0" };
+  doc.metadata.accessRights = { condition: "open" };
+  doc.metadata.attribution = { copyrightHolder: "NMDP", requiredCitation: "x" };
+  doc.metadata.derivedFrom = [{ identifier: "doi:10.5281/zenodo.1", license: "CC-BY-NC-ND-4.0", tool: "hfx-tools", date: "2026-12-14" }];
+  expectValid(doc, "licensed document");
+});
+
+test("custom LicenseRef identifier validates", () => {
+  const doc = validFileRefDoc();
+  doc.metadata.license = { identifier: "LicenseRef-NMDP-DUA" };
+  expectValid(doc, "LicenseRef");
+});
+
+test("empty license object is rejected", () => {
+  const doc = validFileRefDoc();
+  doc.metadata.license = {};
+  expectInvalid(doc, "empty license");
+});
+
+test("license with a malformed identifier or unknown key is rejected", () => {
+  let doc = validFileRefDoc();
+  doc.metadata.license = { identifier: "cc by nc" };
+  expectInvalid(doc, "identifier with spaces");
+  doc = validFileRefDoc();
+  doc.metadata.license = { identifier: "MIT", extra: 1 };
+  expectInvalid(doc, "unknown license key");
+});
+
+test("accessRights with unknown condition is rejected", () => {
+  const doc = validFileRefDoc();
+  doc.metadata.accessRights = { condition: "secret" };
+  expectInvalid(doc, "bad access condition");
+});
+
+test("0.1.1 documents are rejected by the 0.2.0 schema (version const)", () => {
+  const doc = validFileRefDoc();
+  doc.version = "0.1.1";
+  expectInvalid(doc, "old version");
+});

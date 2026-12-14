@@ -13,6 +13,8 @@ Previous schema versions are preserved under the `schema/` directory:
 schema/
   0_1_0/
     hfx_0_1_0.schema.json
+  0_1_1/
+  0_2_0/   (unreleased)
 ```
 
 The root `hfx.schema.json` always contains the latest version of the schema.
@@ -53,7 +55,11 @@ Key `metadata` properties (high-level):
 }
 ```
 
-- `license` (object): license metadata (name, identifier, licenseDescription).
+- `license` (object): license of the frequency data (`identifier` SPDX id or `LicenseRef-...`, `name`, `url`, `licenseDescription`; at least `identifier` or `name`).
+- `metadataLicense` (object, optional): license of the HFX metadata document, same shape as `license`.
+- `accessRights` (object, optional): `condition` (`open`, `registration`, `agreement`, `embargoed`, `controlled`), `notes`, `url`.
+- `attribution` (object, optional): `copyrightHolder`, `requiredCitation`.
+- `derivedFrom` (array, optional): source resources, each with `identifier` and optional `license`, `transformation`, `tool`, `toolVersion`, `date`.
 - `hfxID` (string, URI): unique identifier URI for this HFX submission.
 
 `frequencyData` (when present) is an array of objects with the fields:

@@ -6,7 +6,7 @@ This document is a human-friendly Markdown version of the `hfx.schema.json` JSON
 
 An HFX document is a JSON object with the following top-level properties:
 
-- `version` (required): the HFX schema version string (currently `"0.1.1"`).
+- `version` (required): the HFX schema version string (currently `"0.2.0"`, unreleased).
 - `metadata` (required): an object describing provenance and structure of the frequency data.
 - `frequencyData` (optional): an array of frequency records when the data is inlined.
 
@@ -16,7 +16,7 @@ See the canonical schema file `hfx.schema.json` for exact constraints.
 
 ## Top-level properties
 
-- `version` (string, required): the HFX schema version, matching the schema's `version` constant (currently `"0.1.1"`).
+- `version` (string, required): the HFX schema version, matching the schema's `version` constant (currently `"0.2.0"`, unreleased).
 - `metadata` (object, required)
   - `creationDateTime` (string, date-time)
   - `outputResolution` (array): list of locus/resolution objects. Items reference either HLA or KIR resolution definitions.
@@ -42,7 +42,8 @@ See the canonical schema file `hfx.schema.json` for exact constraints.
 - `producer` — required `name`, `organisation`, `email`, optional `publication` (`doi`, `year`).
 - `frequencyData` — array of `{haplotype: string, frequency: number}`.
 - `frequencyDataLocation` — `oneOf`: the reserved literal `inline`, **or** a URI string whose scheme is one of `http`, `https`, `ftp`, `ftps`, or `file`. The two alternatives are mutually exclusive, so exactly one matches any valid value. Arbitrary strings without a supported scheme are rejected.
-- `license` — object with `name`, `identifier`, `licenseDescription`.
+- `license` — license of the frequency data: `identifier` (SPDX or `LicenseRef-...`), `name`, `url`, `licenseDescription`; `identifier` or `name` required.
+- `metadataLicense`, `accessRights`, `attribution`, `derivedFrom` — optional; see README.
 - `frequencyFileHeader` — object mapping expected field names (e.g., `haplotype`, `frequency`, `count`) to the actual column header strings in CSV files.
 
 ## Example `frequencyFileHeader`
